@@ -1,0 +1,221 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ============================================================
+ * Loft329 — Warm Editorial design system
+ * Cream + ink, serif headings, generous whitespace.
+ * All colors in oklch. Use semantic tokens, never hardcoded.
+ * ============================================================ */
+
+@theme inline {
+  --font-serif: "Cormorant Garamond", "Playfair Display", Georgia, serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-ink: var(--ink);
+  --color-cream: var(--cream);
+  --color-paper: var(--paper);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  --radius: 0.25rem;
+
+  /* Multi-tenant branding (overridden at runtime by TenantProvider) */
+  --business-primary: #2d2d2d;
+  --business-secondary: #b87333;
+  --business-bg: #f5f3ee;
+  --business-primary-foreground: #ffffff;
+  --business-secondary-foreground: #ffffff;
+  --business-primary-ink: #2d2d2d;
+  --business-secondary-ink: #8a5526;
+  --business-primary-ink-on-white: #2d2d2d;
+  --business-secondary-ink-on-white: #8a5526;
+  --business-text-main: #0d0d0d;
+  --business-text-muted: #4a4a4a;
+
+
+
+  /* Warm Editorial palette */
+  --cream: oklch(0.972 0.01 85);             /* #f5f3ee */
+  --paper: oklch(0.945 0.013 80);            /* #e8e4dd */
+  --ink: oklch(0.245 0.005 80);              /* #2d2d2d */
+  --ink-deep: oklch(0.145 0.003 80);         /* #0d0d0d */
+
+  --background: var(--cream);
+  --foreground: var(--ink-deep);
+
+  --card: oklch(0.985 0.006 85);
+  --card-foreground: var(--ink-deep);
+
+  --popover: oklch(0.985 0.006 85);
+  --popover-foreground: var(--ink-deep);
+
+  --primary: var(--ink-deep);
+  --primary-foreground: var(--cream);
+
+  --secondary: var(--paper);
+  --secondary-foreground: var(--ink-deep);
+
+  --muted: oklch(0.92 0.012 80);
+  --muted-foreground: oklch(0.46 0.008 80);
+
+  --accent: oklch(0.55 0.09 50);             /* warm umber accent */
+  --accent-foreground: var(--cream);
+
+  --destructive: oklch(0.5 0.18 25);
+  --destructive-foreground: var(--cream);
+
+  --success: oklch(0.5 0.09 145);
+  --success-foreground: var(--cream);
+
+  --warning: oklch(0.7 0.15 70);
+  --warning-foreground: var(--ink-deep);
+
+  --border: oklch(0.88 0.012 80);
+  --input: oklch(0.88 0.012 80);
+  --ring: oklch(0.55 0.09 50);
+
+  --sidebar: oklch(0.945 0.013 80);
+  --sidebar-foreground: var(--ink-deep);
+  --sidebar-primary: var(--ink-deep);
+  --sidebar-primary-foreground: var(--cream);
+  --sidebar-accent: oklch(0.92 0.012 80);
+  --sidebar-accent-foreground: var(--ink-deep);
+  --sidebar-border: oklch(0.88 0.012 80);
+  --sidebar-ring: oklch(0.55 0.09 50);
+
+  /* Reference palette — peach → mint with orange + teal accents */
+  --tile-orange: oklch(0.72 0.17 50);         /* #f59e5c */
+  --tile-teal:   oklch(0.66 0.11 185);        /* #14b8a6 */
+  --tile-blue:   oklch(0.62 0.18 260);        /* #4f7cff */
+  --tile-violet: oklch(0.70 0.14 305);        /* #a78bfa */
+
+  --gradient-hero: linear-gradient(135deg,
+    #fde4cf 0%,
+    #fbe7d4 30%,
+    #d9f1e4 70%,
+    #c8ebd9 100%);
+  --gradient-warm: linear-gradient(135deg,
+    #fde4cf 0%,
+    #d9f1e4 100%);
+  --gradient-cta: linear-gradient(90deg,
+    #f59e5c 0%,
+    #ed7a3e 100%);
+  --gradient-cta-teal: linear-gradient(90deg,
+    #14b8a6 0%,
+    #0d9488 100%);
+  --gradient-mark: linear-gradient(135deg,
+    #f5a06b 0%,
+    #5cc4a8 100%);
+  --shadow-soft: 0 1px 2px oklch(0 0 0 / 0.04), 0 8px 24px oklch(0 0 0 / 0.06);
+}
+
+.dark {
+  --background: var(--ink-deep);
+  --foreground: var(--cream);
+  --card: oklch(0.2 0.005 80);
+  --card-foreground: var(--cream);
+  --popover: oklch(0.2 0.005 80);
+  --popover-foreground: var(--cream);
+  --primary: var(--cream);
+  --primary-foreground: var(--ink-deep);
+  --secondary: oklch(0.25 0.005 80);
+  --secondary-foreground: var(--cream);
+  --muted: oklch(0.25 0.005 80);
+  --muted-foreground: oklch(0.65 0.01 80);
+  --accent: oklch(0.65 0.11 55);
+  --accent-foreground: var(--ink-deep);
+  --border: oklch(1 0 0 / 12%);
+  --input: oklch(1 0 0 / 16%);
+  --ring: oklch(0.65 0.11 55);
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+
+  html, body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "cv11";
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3, h4, .serif {
+    font-family: var(--font-serif);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+
+  h1 { font-size: clamp(2.5rem, 5vw, 4.5rem); line-height: 1.05; }
+  h2 { font-size: clamp(1.875rem, 3vw, 2.75rem); line-height: 1.1; }
+  h3 { font-size: clamp(1.375rem, 2vw, 1.75rem); line-height: 1.2; }
+
+  .eyebrow {
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-muted-foreground);
+  }
+
+  .rule {
+    border: 0;
+    border-top: 1px solid var(--color-border);
+  }
+}
+
+@layer components {
+  .container-editorial {
+    max-width: 76rem;
+    margin-inline: auto;
+    padding-inline: 1.5rem;
+  }
+}
+
+/* Google Fonts loaded at top of file (CSS requires @import to precede other rules). */

@@ -1,0 +1,2 @@
+ALTER TABLE public.billing ADD COLUMN IF NOT EXISTS stripe_session_id text;
+CREATE UNIQUE INDEX IF NOT EXISTS billing_stripe_session_id_uidx ON public.billing (stripe_session_id) WHERE stripe_session_id IS NOT NULL;

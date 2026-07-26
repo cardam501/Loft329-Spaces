@@ -1,0 +1,1 @@
+ALTER TYPE billing_type ADD VALUE IF NOT EXISTS 'refund';

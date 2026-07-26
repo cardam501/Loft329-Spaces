@@ -1,0 +1,1 @@
+UPDATE public.pricing_rules SET hourly_rate = 75 WHERE space_id = 'studio-b' AND membership_type_id = '60194713-2125-4702-84e1-7c28755b61d0';
